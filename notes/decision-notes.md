@@ -19,3 +19,13 @@
 - I grouped training load into Low (1-2), Medium (3) and High (4-5) because only 20 players had a load of 1.
 - Position on its own wasn't linked to injury. In the log-linear model I dropped the position:injury term but kept training load:injury, so injury depends on training load, not position.
 - A few cells had small fitted counts (under 5), so those parts of the table are less reliable.
+
+##Zafir - Poisson regression for goals_scored
+- Response: goals_scored, because goals are counts, so Poisson with log link.
+- Poisson assumption checked: dispersion 0.99, so no overdispersion.
+- Match 8 (8 goals, home vs rank 24) had the largest Cook's distance (0.64).
+  Without it, opponent_rank goes from 0.054 (p = 0.005) to 0.034 (p = 0.105)
+  and home from 0.693 (p = 0.011) to 0.534 (p = 0.061). So the conclusions
+  depend on one match.
+- Decision: kept match 8 in the model and reported both fits, because it is a
+  real result, not a data error.
