@@ -7,6 +7,7 @@
 
 - **EDA:** Explore variable distributions using plots (bar plots, boxplots and scatterplots) and determine variable classifications.
 - **Linear Regression:** Carry out further diagnostics and model selection.
+- **Contingency Tables II:** Continued Week 8 with a three-way table of age group, training load and injury using log-linear models, and checked the result with a logistic model.
 
 ## Rayyan
 
@@ -19,7 +20,3 @@
 - Ran diagnostics (standardised residuals, leverage, Cook's distance) and
   refitted without the most influential match (match 8).
 
-## Iman
-- **EDA:** Explore variable distributions using plots (bar plots, boxplots and scatterplots) and determine variable classifications.
-- **Linear Regression:** Carry out further diagnostics and model selection.
-- **Contingency Tables II:** Continued Week 8 with a three-way table of age group, training load and injury using log-linear models, and checked the result with a logistic model.
