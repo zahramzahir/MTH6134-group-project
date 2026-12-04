@@ -29,3 +29,8 @@
   depend on one match.
 - Decision: kept match 8 in the model and reported both fits, because it is a
   real result, not a data error.
+
+## Iman – Contingency Tables II
+- I replaced position with age group because Week 8 showed position wasn't linked to injury, but the binomial models found age was. I grouped age into 17-22, 23-26 and 27-36 so the groups were a similar size, and kept the same training load groups as Week 8.
+- The three-way interaction and the age:load interaction weren't needed, so in the final model injury depends on both age and training load. The model fits well (deviance 10.38 on 8 df, p = 0.24).
+- The training load odds ratios were the same as in Week 8, so adding age didn't change that result.
