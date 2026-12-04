@@ -1,0 +1,130 @@
+# WEEK 9 - CONTINGENCY TABLES II
+
+#Following on from Week 8 (contingency_tables.R), which showed injury is
+#linked to training load but not position. Age was linked to injury in
+#the binomial models, so here I swap position for age and do the same
+#log-linear steps on age group x training load x injury.
+
+#Read in the data
+players <- read.csv("league_players.csv")
+
+#Injured as a factor (No/Yes), same as Week 8
+players$injured_f <- factor(players$injured, levels = c(0, 1),
+                            labels = c("No", "Yes"))
+
+#Training load grouped the same way as Week 8 (only 20 players have load 1)
+players$load_group <- cut(players$training_load,
+                          breaks = c(0, 2, 3, 5),
+                          labels = c("Low", "Medium", "High"))
+
+#Age grouped into three bands of similar size (ages go from 17 to 36)
+players$age_group <- cut(players$age,
+                         breaks = c(0, 22, 26, 40),
+                         labels = c("17-22", "23-26", "27-36"))
+table(players$age_group)   # 160, 246, 214 players
+
+#TWO-WAY TABLE: AGE GROUP AND INJURY
+
+age_tab <- table(players$age_group, players$injured_f)
+age_tab
+round(prop.table(age_tab, margin = 1), 3)#proportion injured in each age group
+
+age_test <- chisq.test(age_tab)
+age_test
+round(age_test$expected, 1)   # all expected counts above 5, so the test is OK
+#X^2 = 12.54 on 2 df, p = 0.002 -> injury is linked to age
+#Injured: 11.9% (17-22), 16.7% (23-26), 25.7% (27-36)
+
+#THREE-WAY TABLE: AGE GROUP, TRAINING LOAD AND INJURY
+
+#Count every combination (one row per cell)
+ct3 <- as.data.frame(xtabs(~ age_group + load_group + injured_f,
+                           data = players))
+names(ct3) <- c("age_group", "load_group", "injured", "Freq")
+ftable(xtabs(Freq ~ age_group + load_group + injured, data = ct3))
+
+#Proportion injured for each age group and load group
+round(prop.table(xtabs(Freq ~ age_group + load_group + injured, data = ct3),
+                 margin = c(1, 2))[, , "Yes"], 3)
+
+#Start with the saturated model (all interactions)
+ct_sat <- glm(Freq ~ age_group * load_group * injured,
+              family = poisson, data = ct3)
+
+#Is the three-way interaction needed?
+drop1(ct_sat, test = "Chisq")
+# No (p = 0.095), so the effect of training load on injury doesn't clearly
+# change with age
+
+#Drop it and check the two-way interactions
+ct_2way <- update(ct_sat, . ~ . - age_group:load_group:injured)
+drop1(ct_2way, test = "Chisq")
+# age_group:load_group not needed (p = 0.65)
+# age_group:injured needed (p = 0.004)
+# load_group:injured needed (p = 0.002)
+
+#Drop age_group:load_group
+ct_final <- update(ct_2way, . ~ . - age_group:load_group)
+drop1(ct_final, test = "Chisq")
+# both remaining interactions are needed (p = 0.002 and p = 0.001)
+
+#Compare the models
+AIC(ct_sat, ct_2way, ct_final)   # final model has the lowest AIC
+
+
+#Does the final model fit?
+deviance(ct_final); df.residual(ct_final)
+pchisq(deviance(ct_final), df.residual(ct_final), lower.tail = FALSE)
+# Deviance 10.38 on 8 df, p = 0.24 -> fits well
+
+#Pearson residuals
+ct_res <- residuals(ct_final, type = "pearson")
+sum(ct_res^2)
+range(ct_res)   # between -1.5 and 1.3, so no badly fitted cells
+
+#Observed vs fitted counts
+cbind(ct3, Fitted = round(fitted(ct_final), 1))
+#only one fitted count is under 5 (17-22, low load, injured: 3.0)
+
+
+#Odds ratios: exp() of the :injuredYes terms
+summary(ct_final)
+or_rows <- c("age_group23-26:injuredYes", "age_group27-36:injuredYes",
+             "load_groupMedium:injuredYes", "load_groupHigh:injuredYes")
+round(exp(cbind(OR = coef(ct_final)[or_rows],
+                confint.default(ct_final)[or_rows, ])), 2)
+#Same training load, compared with ages 17-22, odds of injury are:
+#1.5x for 23-26 (95% CI 0.83 to 2.66)
+#2.6x for 27-36 (95% CI 1.45 to 4.53)
+#Same age, compared with low load, odds of injury are:
+#1.4x for medium load (95% CI 0.78 to 2.59)
+#2.6x for high load   (95% CI 1.47 to 4.65)
+
+#Independence graph: age group - injury - training load
+#(age and training load are independent given injury; injury is linked
+#to both). The training load odds ratios are the same as Week 8.
+
+#LINK WITH LOGISTIC REGRESSION
+
+#A logistic model with injury as the response should give the same
+#estimates as the :injuredYes terms in the two-way model (ct_2way)
+logit_check <- glm(injured ~ age_group + load_group,
+                   family = binomial, data = players)
+summary(logit_check)
+
+cbind(log_linear = coef(ct_2way)[or_rows],
+      logistic = coef(logit_check)[c("age_group23-26", "age_group27-36",
+                                     "load_groupMedium", "load_groupHigh")])
+#They match, and agree with the binomial file (age and load significant)
+
+#BAR CHART: PROPORTION INJURED BY TRAINING LOAD, FOR EACH AGE GROUP
+
+inj_prop <- prop.table(xtabs(Freq ~ age_group + load_group + injured,
+                             data = ct3), margin = c(1, 2))[, , "Yes"]
+barplot(t(inj_prop), beside = TRUE,
+        main = "Injured by training load and age group", cex.main = 0.9,
+        xlab = "Age group", ylab = "Proportion injured",
+        ylim = c(0, 0.45), col = c("green", "orange", "red"),
+        legend.text = c("Low load", "Medium load", "High load"),
+        args.legend = list(x = "topleft", bty = "n", cex = 0.8))
+#At high load, injury goes up with age: 10%, 22%, 39%
