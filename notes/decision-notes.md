@@ -34,3 +34,8 @@
 - I replaced position with age group because Week 8 showed position wasn't linked to injury, but the binomial models found age was. I grouped age into 17-22, 23-26 and 27-36 so the groups were a similar size, and kept the same training load groups as Week 8.
 - The three-way interaction and the age:load interaction weren't needed, so in the final model injury depends on both age and training load. The model fits well (deviance 10.38 on 8 df, p = 0.24).
 - The training load odds ratios were the same as in Week 8, so adding age didn't change that result.
+
+## Zahra Z - Contingency Tables II
+- I wanted to create a realistic contingency table with only count data so I replaced the age variable with position.
+- I debated between position and previous_injuries, it was more suitable to fit the model using postition.
+- When fitting my logistic regression model, the response should be binary hence I used injured to compare the odds of injury between position and training_load.
