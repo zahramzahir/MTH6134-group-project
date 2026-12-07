@@ -42,3 +42,10 @@
 
 ## Eseosa ##
 - Has not added contributions yet
+
+## Zahra A- Introductions to GLMS
+- I chose injury as the response variable and used a binomial GLM with logic link because injury is a binary outcome
+- I decided to remove position, BMI and minutes played because they did not significantly improve the model. This reduced the AIC from 554.22 to 547.27.
+- After checking residuals, leverage and cooks distance, we decided to keep all observations because none were excessively influential or contained apparent data errors.
+- I identified an interaction between age and training load (p<0.001) and recommended exploring this further to improve the model.
+  
