@@ -39,3 +39,6 @@
 - I wanted to create a realistic contingency table with only count data so I replaced the age variable with position.
 - I debated between position and previous_injuries, it was more suitable to fit the model using postition.
 - When fitting my logistic regression model, the response should be binary hence I used injured to compare the odds of injury between position and training_load.
+
+## Eseosa ##
+- Has not added contributions yet
