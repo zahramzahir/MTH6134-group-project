@@ -24,3 +24,6 @@
 ## Zahra A
 
 -**Introduction to GLMS:** carried out model diagnostics, assessed the goodness of fit and interpreted the statistical results. completed the written analysis and discussion of the findings using the R code my partner produced.
+
+## Eseosa ##
+- Has not added contributions yet 
