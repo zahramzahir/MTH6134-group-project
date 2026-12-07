@@ -2,6 +2,7 @@
 
 - **EDA:** Clean and explore the data (missing values, duplicates, summary statistics) and verify variable classifications using R.
 - **Linear Regression:** Fit the model and carry out initial diagnostics.
+- **Contingency Tables II:** Fit a discrete saturated model, perform goodness of fit tests as well as a log-linear model
 
 ## Iman
 
