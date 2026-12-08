@@ -44,8 +44,18 @@
 - Has not added contributions yet
 
 ## Zahra A- Introductions to GLMS
+
 - I chose injury as the response variable and used a binomial GLM with logic link because injury is a binary outcome
 - I decided to remove position, BMI and minutes played because they did not significantly improve the model. This reduced the AIC from 554.22 to 547.27.
 - After checking residuals, leverage and cooks distance, we decided to keep all observations because none were excessively influential or contained apparent data errors.
 - I identified an interaction between age and training load (p<0.001) and recommended exploring this further to improve the model.
-  
+
+## Zahra A- Poisson regression
+- Chose goals conceded as the response variable to investigate defensive performance rather than attacking performance.
+- Selected a poisson model with log link because goals conceded are count data.
+- Used home matches as the reference category to compare defensive performance at home and away.
+- Included dispersion, residuals, leverage and cooks distance to assess model and suitability.
+- decided to compare the model with and without the most influential match rather than automatically removing it from the dataset.
+
+
+
