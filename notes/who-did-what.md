@@ -23,7 +23,8 @@
 
 ## Zahra A
 
--**Introduction to GLMS:** carried out model diagnostics, assessed the goodness of fit and interpreted the statistical results. completed the written analysis and discussion of the findings using the R code my partner produced.
+- **Introduction to GLMS:** carried out model diagnostics, assessed the goodness of fit and interpreted the statistical results. completed the written analysis and discussion of the findings using the R code my partner produced.
+- **Poisson regression:** Developed a Poisson regression analysis to investigate how match location and opponent ranking are associated with goals conceded. Included model diagnostics, goodness of fit checks and sensitivity analysis to assess the reliability of the model.
 
 ## Eseosa ##
 - Has not added contributions yet 
