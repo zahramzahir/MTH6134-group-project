@@ -13,4 +13,4 @@ Three questions, each using a different model type. Most of the work is already 
 
 4. **Evaluate the odds of injury against other variables?
 
-5. **How does the expected number of previous injuries vary with player age and playing position, after accounting for BMI, and does the association between age and injury history differ across playing positions?** (poisson distribution)
+5. **How does the expected number of previous injuries vary with player age and playing position, after accounting for BMI, and does the association between age and injury history differ across playing positions?** (poisson regression)
