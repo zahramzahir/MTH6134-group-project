@@ -10,4 +10,5 @@ Three questions, each using a different model type. Most of the work is already 
 
 3. **What is associated with how many minutes a player plays?** (linear regression)
    Builds on Weeks 2 and 5. Position and training load matter, and the diagnostics are already done.
-   
+
+4. **Evaluate the odds of injury against other variables?
