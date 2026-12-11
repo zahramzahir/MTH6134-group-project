@@ -27,4 +27,5 @@
 - **Poisson regression:** Developed a Poisson regression analysis to investigate how match location and opponent ranking are associated with goals conceded. Included model diagnostics, goodness of fit checks and sensitivity analysis to assess the reliability of the model.
 
 ## Eseosa ##
-- Has not added contributions yet 
+- **Binomial Regression:** fitted and compared logistic regression models in R, visualised predicted probabilities, and conducted statistical significance tests and confidence interval calculations.
+- **Generalised linear mixed models:** 
