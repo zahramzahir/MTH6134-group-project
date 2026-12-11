@@ -40,8 +40,9 @@
 - I debated between position and previous_injuries, it was more suitable to fit the model using postition.
 - When fitting my logistic regression model, the response should be binary hence I used injured to compare the odds of injury between position and training_load.
 
-## Eseosa ##
-- Has not added contributions yet
+## Eseosa ## - Binomial Regression
+- Considered whether to model individual observations or grouped binomial data.
+- Used likelihood ratio tests to assess whether additional model complexity was justified.
 
 ## Zahra A- Introductions to GLMS
 
