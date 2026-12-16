@@ -11,6 +11,8 @@ Three questions, each using a different model type. Most of the work is already 
 3. What is associated with how many minutes a player plays? (linear regression)
    Builds on Weeks 2 and 5. Position and training load matter, and the diagnostics are already done.
 
+4. How are age, training load and injury history jointly associated with injury, and are these risk factors related to each other? (contingency tables)
+
 ## Selected questions for project   
 
 4. **Investigate the joint association between position, training load and injury status, and how the odds of injury vary across these factors** (Contingency Tables)
