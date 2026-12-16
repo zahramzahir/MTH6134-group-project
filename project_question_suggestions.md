@@ -16,3 +16,5 @@ Three questions, each using a different model type. Most of the work is already 
 4. **Investigate the joint association between position, training load and injury status, and how the odds of injury vary across these factors** (Contingency Tables)
 
 5. **How does the expected number of previous injuries vary with player age and playing position, after accounting for BMI, and does the association between age and injury history differ across playing positions?** (poisson regression)
+
+6. **Do playing at home and the opponent's league rank affect whether Ashford win, draw or lose a match?** (Specialised models – proportional odds model)
