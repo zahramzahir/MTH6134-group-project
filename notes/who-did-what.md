@@ -14,6 +14,7 @@
 
 - **Binomial Regression:** Added residuals, leverage and Cook's distance plots, and fixed a couple of errors in the file.
 - **Contingency Tables I:** Looked at position, training load and injury using a chi-squared test and log-linear models.
+- **Specialised models:** Fitted a proportional odds model for match results (win, draw or loss).
 
 ## Zafir
 - Fitted Poisson regression for goals_scored on home_away and opponent_rank

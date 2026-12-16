@@ -58,5 +58,8 @@
 - Included dispersion, residuals, leverage and cooks distance to assess model and suitability.
 - decided to compare the model with and without the most influential match rather than automatically removing it from the dataset.
 
+## Rayyan – Specialised Models
 
-
+- I used a proportional odds model because the match result (loss, draw, win) has a natural order.
+- Both home/away and opponent rank were needed, but their interaction wasn't (p = 0.60).
+- A multinomial model that ignores the ordering had a higher AIC, so the proportional odds model was kept.
