@@ -15,7 +15,7 @@ Three questions, each using a different model type. Most of the work is already 
 
 ## Selected questions for project   
 
-4. **Investigate the joint association between position, training load and injury status, and how the odds of injury vary across these factors** (Contingency Tables)
+4. **Investigate the joint association between previous injuries, age, training load and injury status, alongside how the odds of injury vary across these factors** (Contingency Tables)
 
 5. **How does the expected number of previous injuries vary with player age and playing position, after accounting for BMI, and does the association between age and injury history differ across playing positions?** (poisson regression)
 
