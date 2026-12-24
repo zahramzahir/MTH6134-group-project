@@ -52,11 +52,20 @@
 - I identified an interaction between age and training load (p<0.001) and recommended exploring this further to improve the model.
 
 ## Zahra A- Poisson regression
+
 - Chose goals conceded as the response variable to investigate defensive performance rather than attacking performance.
 - Selected a poisson model with log link because goals conceded are count data.
 - Used home matches as the reference category to compare defensive performance at home and away.
 - Included dispersion, residuals, leverage and cooks distance to assess model and suitability.
 - decided to compare the model with and without the most influential match rather than automatically removing it from the dataset.
+  
+## Zahra A- Specialised models
+
+- Chose match result and the response variable to investigate overall team performance.
+- Selected ordinal logistic regression because the outcomes are ordered as loss, draw and win.
+- Used home matches as the reference category and opponent rank as an explanatory variable.
+- Compared cumulative logistic models and observed fitted results to assess model suitability.
+- Decided to compare the model with and without the least probable match result to check the suitability of the model.
 
 ## Rayyan – Specialised Models
 
