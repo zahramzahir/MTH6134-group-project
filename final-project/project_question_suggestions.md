@@ -1,13 +1,13 @@
 # Selected questions for project   
 
-1. **Investigate the joint association between previous injuries, age and injury status, alongside how the odds of injury vary across these factors** (Contingency Tables)
+1. **How are injury status, age and previous injuries jointly associated, and how do the odds of injury vary across these factors?** (Contingency Tables)
 
 2. **How does the expected number of previous injuries vary with player age and playing position, after accounting for BMI, and does the association between age and injury history differ across playing positions?** (poisson regression)
 
 3. **Do playing at home and the opponent's league rank affect whether Ashford win, draw or lose a match?** (Specialised models – proportional odds model)
 
 
-## Suggested report questions – Iman
+## Suggested report questions (draft) – Iman
 
 Three questions, each using a different model type. Most of the work is already in the repo.
 
