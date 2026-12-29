@@ -32,10 +32,10 @@
 
 # Individual Report
 
-# Section 1: Individual analysis (500 words)
+## Section 1: Individual analysis (500 words)
 - Go to the 'Assessments and Feedback' tab on the module page, find the dataset named 'ashford_matches_individual.csv'
 - You will see 2 new variables, you must use at least 1 to create your own question, fit and analyse a model accordingly
 - You are encouraged to compare this to the work in the group project 
 
-# Section 2: Reflection of peer-assessed feedback (week 7 assignment) (100 words)
-# Section 3: AI Reflection (100 words)
+## Section 2: Reflection of peer-assessed feedback (week 7 assignment) (100 words)
+## Section 3: AI Reflection (100 words)
