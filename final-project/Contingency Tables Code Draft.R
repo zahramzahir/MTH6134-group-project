@@ -72,3 +72,10 @@ logit <- lg2
 ## Odds ratios and 95% confidence intervals
 round(exp(coef(logit)), 2)
 round(exp(confint.default(logit)), 2)
+
+## Bar charts: proportion injured
+prop_prev <- prop.table(xtabs(~ prev_injuries + injured, data = players), margin = 1)
+barplot(prop_prev[, "Yes"], ylim = c(0, 0.5), xlab = "Previous injuries", ylab = "Proportion injured")
+
+prop_age <- prop.table(xtabs(~ age + injured, data = players), margin = 1)
+barplot(prop_age[, "Yes"], ylim = c(0, 0.5), xlab = "Age group", ylab = "Proportion injured")
