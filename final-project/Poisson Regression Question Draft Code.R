@@ -1,7 +1,7 @@
 # MTH6134 Statistical Modelling II - Group Project
 # Expected previous injury counts by age and playing position, adjusting for BMI.
 # Based on Week 6 Poisson regression. No additional R packages required.
-# Model diagnostics and final model confirmation are handled separately.
+# Model diagnostics and final model selection are included below.
 
 # ---- Read and prepare data ----
 # Select league_players.csv (or league_players(3).csv) when prompted.
@@ -57,17 +57,79 @@ model <- models[[best]]
 cat("Lowest-AIC Poisson model:", names(models)[best], "\n")
 print(summary(model))
 
-# ---- Optional alternative if diagnostics indicate overdispersion ----
-# Quasi-Poisson also comes with base R and adjusts uncertainty.
-# Uncomment the relevant lines if requested by your partner.
-# q1 <- update(m1, family = quasipoisson(link = "log"))
-# q2 <- update(m2, family = quasipoisson(link = "log"))
-# q3 <- update(m3, family = quasipoisson(link = "log"))
-# q4 <- update(m4, family = quasipoisson(link = "log"))
-# anova(q1, q2, test = "F")
-# anova(q3, q4, test = "F")
-# model <- q4
-# Do not use AIC to compare quasi-Poisson models.
+
+# ---- Model diagnostics and goodness of fit ----
+
+# Residual deviance and degrees of freedom
+res_dev <- deviance(m4)
+res_df <- df.residual(m4)
+
+# Chi-squared goodness of fit test
+gof_p <- pchisq(res_dev, df = res_df,
+                lower.tail = FALSE)
+
+print(res_dev)
+print(res_df)
+print(gof_p)
+
+# Pearson dispersion statistic
+pearson_res <- residuals(m4, type = "pearson")
+
+pearson_stat <- sum(pearson_res^2)
+dispersion <- pearson_stat / res_df
+
+print(pearson_stat)
+print(dispersion)
+
+# Standardised Pearson residuals
+std_res <- rstandard(m4, type = "pearson")
+
+# Diagnostic plots
+par(mfrow = c(2, 2))
+
+plot(fitted(m4), std_res,
+     xlab = "Fitted values",
+     ylab = "Standardised Pearson residuals",
+     main = "Residuals vs fitted")
+
+abline(h = 0, col = "red", lty = 2)
+
+qqnorm(std_res,
+       main = "Normal Q-Q plot")
+qqline(std_res, col = "red")
+
+plot(cooks.distance(m4),
+     type = "h",
+     main = "Cook's distance",
+     ylab = "Cook's distance")
+
+abline(h = 4 / nrow(players),
+       col = "red", lty = 2)
+
+plot(hatvalues(m4),
+     type = "h",
+     main = "Leverage",
+     ylab = "Leverage")
+
+abline(h = 2 * length(coef(m4)) / nrow(players),
+       col = "red", lty = 2)
+
+par(mfrow = c(1, 1))
+
+# ---- Quasi-Poisson regression ----
+
+q2 <- update(m2, family = quasipoisson)
+q3 <- update(m3, family = quasipoisson)
+q4 <- update(m4, family = quasipoisson)
+
+print(summary(q4))
+
+# Compare models using adjusted F-tests
+print(anova(q2, q4, test = "F"))
+print(anova(q3, q4, test = "F"))
+
+# Select model accounting for overdispersion
+model <- q4
 
 # ---- Expected count ratios and 95% confidence intervals ----
 # For a quadratic age term, age effects depend on age and position.
