@@ -1,9 +1,8 @@
 # MTH6134 STATISTICAL MODELLING II
 # How are injury status, age and previous injuries jointly associated, and how do the odds of injury vary across these factors?
 
-
 # Import and prepare data
-players <- league_players
+players <- read.csv("league_players.csv")
 
 players$injured <- factor(players$injured,
                           levels = c(0, 1), labels = c("No", "Yes"))
@@ -11,25 +10,42 @@ players$prev_injuries <- factor(players$prev_injuries,
                                 levels = c("0", "1", "2", "3", "4"))
 players$age <- cut(players$age, 
                    breaks = c(16, 22, 26, 36),
-                   labels = c("17-22", "18-26", "27-36"))
+                   labels = c("17-22", "23-26", "27-36"))
 
 
-# Exploratory analysis: marginal association between previous injuries and injured
+# Exploratory analysis: marginal associations with injury status
 
-## Build 2x2 contingency table
+## Plots of injury proportions
+prop_prev <- prop.table(xtabs(~ prev_injuries + injured, data = players), margin = 1)
+prop_age  <- prop.table(xtabs(~ age + injured, data = players), margin = 1)
+
+par(mfrow = c(1, 2))
+
+barplot(prop_prev[, "Yes"], ylim = c(0, 0.5),
+        xlab = "Previous injuries", ylab = "Proportion injured",
+        main = "Injury by previous injuries")
+
+barplot(prop_age[, "Yes"], ylim = c(0, 0.5),
+        xlab = "Age group (years)", ylab = "Proportion injured",
+        main = "Injury by age group")
+
+par(mfrow = c(1, 1))
+
+## Build two-way 5x2 contingency table
 tab_marginal <- as.data.frame(xtabs(~ prev_injuries + injured, data = players))
 
-## Fit the additive and saturated (2x2) models
+## Fit the additive and saturated models 
 m1 <- glm(Freq ~ prev_injuries + injured, family = poisson, data = tab_marginal)
 m2 <- glm(Freq ~ prev_injuries * injured, family = poisson, data = tab_marginal)
 
+tab_marginal
 ## Likelihood ratio test  
 anova(m1, m2, test = "Chisq")
 
 
 # Three-way analysis: joint association between previous injuries, injured and age
 
-## Build 3-way contingency table 
+## Build three-way 5x2x3 contingency table 
 tab_joint <- as.data.frame(xtabs(~ prev_injuries + injured + age, data = players))
 
 ## Log-linear model selection by backward elimination
@@ -41,6 +57,8 @@ drop1(m4, test = "Chisq")
 
 m5 <- update(m4, . ~ . -prev_injuries:age)
 drop1(m5, test = "Chisq")
+
+tab_joint
 
 
 # Goodness of fit
@@ -73,9 +91,19 @@ logit <- lg2
 round(exp(coef(logit)), 2)
 round(exp(confint.default(logit)), 2)
 
-## Bar charts: proportion injured
-prop_prev <- prop.table(xtabs(~ prev_injuries + injured, data = players), margin = 1)
-barplot(prop_prev[, "Yes"], ylim = c(0, 0.5), xlab = "Previous injuries", ylab = "Proportion injured")
 
-prop_age <- prop.table(xtabs(~ age + injured, data = players), margin = 1)
-barplot(prop_age[, "Yes"], ylim = c(0, 0.5), xlab = "Age group", ylab = "Proportion injured")
+## Proportion injured
+prop_prev <- prop.table(xtabs(~ prev_injuries + injured, data = players), margin = 1)
+prop_age  <- prop.table(xtabs(~ age + injured, data = players), margin = 1)
+
+par(mfrow = c(1, 2))
+
+barplot(prop_prev[, "Yes"], ylim = c(0, 0.5),
+        xlab = "Previous injuries", ylab = "Proportion injured",
+        main = "Injury by previous injuries")
+
+barplot(prop_age[, "Yes"], ylim = c(0, 0.5),
+        xlab = "Age group (years)", ylab = "Proportion injured",
+        main = "Injury by age group")
+
+par(mfrow = c(1, 1))
