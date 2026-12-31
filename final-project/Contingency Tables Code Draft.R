@@ -57,14 +57,17 @@ drop1(m4, test = "Chisq")
 m5 <- update(m4, . ~ . -prev_injuries:age)
 drop1(m5, test = "Chisq")
 
+
 # Goodness of fit
 pchisq(deviance(m5), df.residual(m5), lower.tail = FALSE)
 
 ## Residual analysis
 res <- rstandard(m5, type = "pearson")
 tab_joint[abs(res) > 2, ]
-round(res[20], 2)
+round(res[20], 2)a
 
+## Final model selection
+AIC(m3, m4, m5)
 final <- m5
 
 # Model interpretation: odds ratios and 95% confidence intervals
