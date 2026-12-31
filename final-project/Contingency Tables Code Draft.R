@@ -38,7 +38,6 @@ tab_marginal <- as.data.frame(xtabs(~ prev_injuries + injured, data = players))
 m1 <- glm(Freq ~ prev_injuries + injured, family = poisson, data = tab_marginal)
 m2 <- glm(Freq ~ prev_injuries * injured, family = poisson, data = tab_marginal)
 
-tab_marginal
 ## Likelihood ratio test  
 anova(m1, m2, test = "Chisq")
 
@@ -57,9 +56,6 @@ drop1(m4, test = "Chisq")
 
 m5 <- update(m4, . ~ . -prev_injuries:age)
 drop1(m5, test = "Chisq")
-
-tab_joint
-
 
 # Goodness of fit
 pchisq(deviance(m5), df.residual(m5), lower.tail = FALSE)
@@ -90,20 +86,3 @@ logit <- lg2
 ## Odds ratios and 95% confidence intervals
 round(exp(coef(logit)), 2)
 round(exp(confint.default(logit)), 2)
-
-
-## Proportion injured
-prop_prev <- prop.table(xtabs(~ prev_injuries + injured, data = players), margin = 1)
-prop_age  <- prop.table(xtabs(~ age + injured, data = players), margin = 1)
-
-par(mfrow = c(1, 2))
-
-barplot(prop_prev[, "Yes"], ylim = c(0, 0.5),
-        xlab = "Previous injuries", ylab = "Proportion injured",
-        main = "Injury by previous injuries")
-
-barplot(prop_age[, "Yes"], ylim = c(0, 0.5),
-        xlab = "Age group (years)", ylab = "Proportion injured",
-        main = "Injury by age group")
-
-par(mfrow = c(1, 1))
