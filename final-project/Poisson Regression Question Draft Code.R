@@ -5,9 +5,8 @@
 
 # ---- Read and prepare data ----
 # Select league_players.csv (or league_players(3).csv) when prompted.
-players <- read.csv(file.choose())
-players <- players[complete.cases(players[c("prev_injuries", "age",
-                                            "position", "bmi")]), ]
+players <- read.csv("league_players.csv")
+players <- players[complete.cases(players[c("prev_injuries", "age", "position", "bmi")]), ]
 players$position <- relevel(factor(players$position), ref = "DEF")
 mean_age <- mean(players$age)
 players$age_c <- players$age - mean_age
