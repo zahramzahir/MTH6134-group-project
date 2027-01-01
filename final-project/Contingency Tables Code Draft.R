@@ -70,7 +70,7 @@ round(res[20], 2)a
 AIC(m3, m4, m5)
 final <- m5
 
-# Model interpretation: odds ratios and 95% confidence intervals
+# Model interpretation: rate ratios and 95% confidence intervals
 round(exp(coef(final)), 2)
 round(exp(confint.default(final)), 2)
 
